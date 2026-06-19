@@ -6,13 +6,13 @@ echo Starting DMS servers...
 echo.
 
 REM Start backend server in new window
-start "DMS Backend" cmd /k "cd /d %~dp0server && npm start"
+start "DMS Backend" /D "%~dp0server" cmd /k "npm start"
 
 REM Wait 5 seconds for backend to initialize
 timeout /t 5 /nobreak >nul
 
 REM Start frontend server in new window
-start "DMS Frontend" cmd /k "cd /d %~dp0 && npm start"
+start "DMS Frontend" /D "%~dp0" cmd /k "npm start"
 
 echo.
 echo DMS servers are starting...

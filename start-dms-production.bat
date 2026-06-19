@@ -2,6 +2,8 @@
 REM DMS Production Mode - Single Server Startup
 REM This runs DMS with the built frontend served by the backend
 
+pushd "%~dp0"
+
 echo ========================================
 echo    DMS - Production Mode
 echo ========================================
@@ -18,23 +20,22 @@ if not exist "%~dp0build" (
     exit /b 1
 )
 
-echo Starting DMS Production Server...
 echo.
 echo Backend + Frontend: http://10.163.253.16:5000
 echo.
 
 REM Start the server
-cd /d %~dp0server
 if not exist "node_modules\cors" (
     echo Installing server dependencies...
-    call npm install
+    call npm install --prefix "%~dp0server"
     if errorlevel 1 (
         echo ERROR: Failed to install server dependencies.
         pause
+        popd
         exit /b 1
     )
 )
-start "DMS Production" cmd /k "npm start"
+start "DMS Production" /D "%~dp0server" cmd /k "npm start"
 
 echo.
 echo ===========================================
@@ -45,4 +46,5 @@ echo.
 echo Keep the server window open while using DMS.
 echo ===========================================
 echo.
+popd
 pause

@@ -2,6 +2,10 @@
 REM Complete DMS Setup for Production Mode
 REM Run this once to set up everything
 
+pushd "%~dp0"
+set "ROOT_DIR=%~dp0"
+set "SERVER_DIR=%~dp0server"
+
 echo ================================================
 echo    DMS - One-Time Production Setup
 echo ================================================
@@ -15,7 +19,7 @@ pause
 
 echo.
 echo [1/3] Installing frontend dependencies...
-call npm install
+call npm install --prefix "%ROOT_DIR%"
 if errorlevel 1 (
     echo ERROR: Frontend installation failed!
     pause
@@ -24,21 +28,21 @@ if errorlevel 1 (
 
 echo.
 echo [2/3] Installing server dependencies...
-cd server
-call npm install
+call npm install --prefix "%SERVER_DIR%"
 if errorlevel 1 (
     echo ERROR: Server installation failed!
     pause
+    popd
     exit /b 1
 )
-cd ..
 
 echo.
 echo [3/3] Building production version...
-call npm run build
+call npm run build --prefix "%ROOT_DIR%"
 if errorlevel 1 (
     echo ERROR: Build failed!
     pause
+    popd
     exit /b 1
 )
 
@@ -55,4 +59,5 @@ echo Optional:
 echo  - Create desktop shortcut to start-dms-production.bat
 echo  - Run setup-autostart.ps1 for auto-start with Windows
 echo.
+popd
 pause
