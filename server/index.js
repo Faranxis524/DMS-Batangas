@@ -151,19 +151,19 @@ if (jwtSecret === 'change-me') {
 }
 
 const DEFAULT_FROM = {
-  INVES: 'IND',
-  OPN: 'OMD',
-  INTEL: 'ID',
-  ADM: 'ARMD',
-  'OPN/PCR': 'PCRS',
+  INVES: 'RFU4A',
+  OPN: 'RFU4A',
+  INTEL: 'RFU4A',
+  ADM: 'RFU4A',
+  'OPN/PCR': 'RFU4A',
 };
 
 const DEFAULT_RECEIVED_BY = {
-  INVES: ['NUP Tala'],
-  OPN: ['NUP Aldrin', 'PCPL Bueno', 'PAT Duyag'],
-  INTEL: ['NUP Joyce', 'PCPL Jose'],
-  ADM: ['NUP San Pedro', 'PMSG Foncardas'],
-  'OPN/PCR': [],
+  INVES: ['PMSG Lazatin'],
+  OPN: ['PEMS Moe'],
+  INTEL: ['PMSG Santos'],
+  ADM: ['PSMS Pedernal'],
+  'OPN/PCR': ['PLTCOL Brex'],
 };
 
 function signToken(user) {
@@ -385,7 +385,7 @@ function formatSectionCtrlNo(prefix, section, dateStr, seq) {
   return `${prefix}${suffix}-${date}-${padded}`;
 }
 
-// MC control number uses the requested format: RFU4A-MC-YYYY-MMDD-NN
+// MC control number uses the requested format: RFU4A-BATS-MC-YYYY-MMDD-NN
 function formatMcCtrlNo(prefix, dateStr, seq) {
   const [yyyy, mm, dd] = String(dateStr || '').split('-');
   const date = yyyy && mm && dd ? `${yyyy}-${mm}${dd}` : String(dateStr || '');
@@ -442,8 +442,8 @@ async function getNextControlNumbers(section, dateReceived, preview = false) {
   const getCounter = preview ? db.getNextCounterPreview : db.getNextCounter;
   const mcSeq = await getCounter({ scope: 'MC', section: null, dateReceived });
   const sectionSeq = await getCounter({ scope: 'SECTION', section, dateReceived });
-  const mcCtrlNo = formatMcCtrlNo('RFU4A', dateReceived, mcSeq);
-  const sectionCtrlNo = formatSectionCtrlNo('RFU4A', section, dateReceived, sectionSeq);
+  const mcCtrlNo = formatMcCtrlNo('RFU4A-BATS', dateReceived, mcSeq);
+  const sectionCtrlNo = formatSectionCtrlNo('RFU4A-BATS', section, dateReceived, sectionSeq);
   return { mcCtrlNo, sectionCtrlNo };
 }
 

@@ -25,6 +25,15 @@ echo.
 
 REM Start the server
 cd /d %~dp0server
+if not exist "node_modules\cors" (
+    echo Installing server dependencies...
+    call npm install
+    if errorlevel 1 (
+        echo ERROR: Failed to install server dependencies.
+        pause
+        exit /b 1
+    )
+)
 start "DMS Production" cmd /k "npm start"
 
 echo.

@@ -4,16 +4,12 @@
 export const API_BASE = '';
 
 export const USERS = [
-  { label: 'NUP Tala (MC)', username: 'NUP Tala', role: 'MC', section: null },
-  { label: 'PMSG Foncardas (MC)', username: 'PMSG Foncardas', role: 'MC', section: null },
-  { label: 'NUP Tala (INVES)', username: 'NUP Tala - INVES', role: 'SECTION', section: 'INVES' },
-  { label: 'NUP San Pedro (ADM)', username: 'NUP San Pedro', role: 'SECTION', section: 'ADM' },
-  { label: 'PMSG Foncardas (ADM)', username: 'PMSG Foncardas - ADM', role: 'SECTION', section: 'ADM' },
-  { label: 'NUP Aldrin (OPN)', username: 'NUP Aldrin', role: 'SECTION', section: 'OPN' },
-  { label: 'PCPL Bueno (OPN)', username: 'PCPL Bueno', role: 'SECTION', section: 'OPN' },
-  { label: 'PAT Duyag (OPN)', username: 'PAT Duyag', role: 'SECTION', section: 'OPN' },
-  { label: 'NUP Joyce (INTEL)', username: 'NUP Joyce', role: 'SECTION', section: 'INTEL' },
-  { label: 'PCPL Jose (INTEL)', username: 'PCPL Jose', role: 'SECTION', section: 'INTEL' },
+  { label: 'RFU4A-BATS-MC', username: 'RFU4A-BATS-MC', role: 'MC', section: null },
+  { label: 'PMSG Lazatin (INVES)', username: 'PMSG Lazatin - INVES', role: 'SECTION', section: 'INVES' },
+  { label: 'PEMS Moe (OPN)', username: 'PEMS Moe - OPN', role: 'SECTION', section: 'OPN' },
+  { label: 'PMSG Santos (INTEL)', username: 'PMSG Santos - INTEL', role: 'SECTION', section: 'INTEL' },
+  { label: 'PSMS Pedernal (ADM)', username: 'PSMS Pedernal - ADM', role: 'SECTION', section: 'ADM' },
+  { label: 'PLTCOL Brex (OPN/PCR)', username: 'PLTCOL Brex - OPN/PCR', role: 'SECTION', section: 'OPN/PCR' },
 ];
 
 export const SECTIONS = ['INVES', 'INTEL', 'ADM', 'OPN', 'OPN/PCR'];
@@ -27,19 +23,19 @@ export const SECTION_LABELS = {
 };
 
 export const DEFAULT_FROM = {
-  INVES: 'IND',
-  OPN: 'OMD',
-  INTEL: 'ID',
-  ADM: 'ARMD',
-  'OPN/PCR': 'PCRS',
+  INVES: 'RFU4A',
+  OPN: 'RFU4A',
+  INTEL: 'RFU4A',
+  ADM: 'RFU4A',
+  'OPN/PCR': 'RFU4A',
 };
 
 export const RECEIVED_BY = {
-  INVES: ['NUP Tala'],
-  OPN: ['NUP Aldrin', 'PCPL Bueno', 'PAT Duyag'],
-  INTEL: ['NUP Joyce', 'PCPL Jose'],
-  ADM: ['NUP San Pedro', 'PMSG Foncardas'],
-  'OPN/PCR': [],
+  INVES: ['PMSG Lazatin'],
+  OPN: ['PEMS Moe'],
+  INTEL: ['PMSG Santos'],
+  ADM: ['PSMS Pedernal'],
+  'OPN/PCR': ['PLTCOL Brex'],
 };
 
 export const TABLE_COLUMNS = [
@@ -84,7 +80,7 @@ export const INITIAL_RECORD = {
   dateReceived: '',
   subjectText: '',
   subjectFile: null,
-  fromValue: 'IND',
+  fromValue: 'RFU4A',
   fromCustom: '',
   fromType: 'DEFAULT',
   targetDateMode: 'DATE',
@@ -98,24 +94,17 @@ export const INITIAL_RECORD = {
   remarksHardCopy: false,
   remarksCustom: false,
   remarksCustomText: '',
-  concernedUnits: 'IND',
+  concernedUnits: 'RFU4A',
   concernedUnitsCustom: '',
   dateSentMode: 'DATE',
   dateSent: '',
   status: 'Pending',
 };
 
-const FROM_OPTIONS_EXTRA = [
-  'PFU (CAVITE)',
-  'PFU (LAGUNA)',
-  'PFU (RIZAL)',
-  'PFU (BATANGAS)',
-  'PFU (QUEZON)',
-  'User Input',
-];
+const FROM_OPTIONS_EXTRA = ['User Input'];
 
 export function getFromOptions(section) {
-  return [DEFAULT_FROM[section] || 'PFU', ...FROM_OPTIONS_EXTRA];
+  return [DEFAULT_FROM[section] || 'RFU4A', ...FROM_OPTIONS_EXTRA];
 }
 
 // Parse the section field (may be plain string or JSON array string like '["INVES","INTEL"]')

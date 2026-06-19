@@ -71,7 +71,7 @@ describe('Counter Auto-Reset on Empty Database', () => {
       recordIds.push(response.body.id);
       
       // Verify control number format
-      expect(response.body.sectionCtrlNo).toMatch(/RFU4A-INVES-260218-0[1-5]/);
+      expect(response.body.sectionCtrlNo).toMatch(/RFU4A-BATS-INVES-260218-0[1-5]/);
     }
 
     // Verify we got up to 05
@@ -79,7 +79,7 @@ describe('Counter Auto-Reset on Empty Database', () => {
       .get(`/records/${recordIds[4]}`)
       .set('Authorization', `Bearer ${authToken}`);
     
-    expect(lastRecord.body.sectionCtrlNo).toBe('RFU4A-INVES-260218-05');
+    expect(lastRecord.body.sectionCtrlNo).toBe('RFU4A-BATS-INVES-260218-05');
 
     // Delete ALL records
     for (const id of recordIds) {
@@ -104,8 +104,8 @@ describe('Counter Auto-Reset on Empty Database', () => {
       });
 
     expect(newRecord.status).toBe(200);
-    expect(newRecord.body.sectionCtrlNo).toBe('RFU4A-INVES-260218-01');
-    expect(newRecord.body.mcCtrlNo).toBe('RFU4A-MC-2026-0218-01');
+    expect(newRecord.body.sectionCtrlNo).toBe('RFU4A-BATS-INVES-260218-01');
+    expect(newRecord.body.mcCtrlNo).toBe('RFU4A-BATS-MC-2026-0218-01');
     
     console.log('Counter successfully reset to 01 after deleting all records');
   });
@@ -151,7 +151,7 @@ describe('Counter Auto-Reset on Empty Database', () => {
       });
 
     expect(newRecord.status).toBe(200);
-    expect(newRecord.body.sectionCtrlNo).toBe('RFU4A-INTEL-260218-06');
+    expect(newRecord.body.sectionCtrlNo).toBe('RFU4A-BATS-INTEL-260218-06');
     
     console.log('Counter correctly continued from highest existing record');
   });
@@ -175,7 +175,7 @@ describe('Counter Auto-Reset on Empty Database', () => {
 
     expect(response.status).toBe(200);
     const firstNumber = response.body.sectionCtrlNo;
-    expect(firstNumber).toBe('RFU4A-OPN-260218-01');
+    expect(firstNumber).toBe('RFU4A-BATS-OPN-260218-01');
 
     // The counter verification logic should prevent skipping numbers
     const response2 = await request(app)
@@ -191,7 +191,7 @@ describe('Counter Auto-Reset on Empty Database', () => {
       });
 
     expect(response2.status).toBe(200);
-    expect(response2.body.sectionCtrlNo).toBe('RFU4A-OPN-260218-02');
+    expect(response2.body.sectionCtrlNo).toBe('RFU4A-BATS-OPN-260218-02');
     
     console.log('Sequential numbering maintained correctly');
   });

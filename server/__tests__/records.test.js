@@ -59,11 +59,11 @@ describe('Records API', () => {
         section: 'INVES',
         dateReceived: '2026-02-18',
         subjectText: 'Employee Request',
-        fromValue: 'IND',
+        fromValue: 'RFU4A',
         targetDate: '2026-03-01',
-        receivedBy: 'NUP Tala',
+        receivedBy: 'PMSG Lazatin',
         actionTaken: 'DRAFTED',
-        concernedUnits: 'IND'
+        concernedUnits: 'RFU4A'
       };
 
       const response = await request(app)
@@ -111,11 +111,11 @@ describe('Records API', () => {
           section: 'INVES',
           dateReceived: '2026-02-18',
           subjectText: 'Auto ctrl test',
-          fromValue: 'IND',
+          fromValue: 'RFU4A',
           targetDate: '2026-03-01',
-          receivedBy: 'NUP Tala',
+          receivedBy: 'PMSG Lazatin',
           actionTaken: 'DRAFTED',
-          concernedUnits: 'IND'
+          concernedUnits: 'RFU4A'
         });
 
       expect(response.status).toBe(200);

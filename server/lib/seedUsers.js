@@ -4,16 +4,12 @@ const { db } = require('./db');
 const DEFAULT_USERS = [
   // Add admin user for testing
   { username: 'admin', password: 'admin123', role: 'MC', section: null },
-  { username: 'NUP Tala', password: 'password', role: 'MC', section: null },
-  { username: 'PMSG Foncardas', password: 'password', role: 'MC', section: null },
-  { username: 'NUP Tala - INVES', password: 'password', role: 'SECTION', section: 'INVES' },
-  { username: 'NUP San Pedro', password: 'password', role: 'SECTION', section: 'ADM' },
-  { username: 'PMSG Foncardas - ADM', password: 'password', role: 'SECTION', section: 'ADM' },
-  { username: 'NUP Aldrin', password: 'password', role: 'SECTION', section: 'OPN' },
-  { username: 'PCPL Bueno', password: 'password', role: 'SECTION', section: 'OPN' },
-  { username: 'PAT Duyag', password: 'password', role: 'SECTION', section: 'OPN' },
-  { username: 'NUP Joyce', password: 'password', role: 'SECTION', section: 'INTEL' },
-  { username: 'PCPL Jose', password: 'password', role: 'SECTION', section: 'INTEL' },
+  { username: 'RFU4A-BATS-MC', password: 'password', role: 'MC', section: null },
+  { username: 'PMSG Lazatin - INVES', password: 'password', role: 'SECTION', section: 'INVES' },
+  { username: 'PEMS Moe - OPN', password: 'password', role: 'SECTION', section: 'OPN' },
+  { username: 'PMSG Santos - INTEL', password: 'password', role: 'SECTION', section: 'INTEL' },
+  { username: 'PSMS Pedernal - ADM', password: 'password', role: 'SECTION', section: 'ADM' },
+  { username: 'PLTCOL Brex - OPN/PCR', password: 'password', role: 'SECTION', section: 'OPN/PCR' },
 ];
 
 async function seedUsers() {

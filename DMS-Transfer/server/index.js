@@ -94,17 +94,19 @@ const upload = multer({
 const jwtSecret = process.env.JWT_SECRET || 'change-me';
 
 const DEFAULT_FROM = {
-  INVES: 'IND',
-  OPN: 'OMD',
-  INTEL: 'ID',
-  ADM: 'ARMD',
+  INVES: 'RFU4A',
+  OPN: 'RFU4A',
+  INTEL: 'RFU4A',
+  ADM: 'RFU4A',
+  'OPN/PCR': 'RFU4A',
 };
 
 const DEFAULT_RECEIVED_BY = {
-  INVES: ['NUP Tala'],
-  OPN: ['NUP Aldrin', 'PCPL Bueno', 'PAT Duyag'],
-  INTEL: ['NUP Joyce', 'PCPL Jose'],
-  ADM: ['NUP San Pedro', 'PMSG Foncardas'],
+  INVES: ['PMSG Lazatin'],
+  OPN: ['PEMS Moe'],
+  INTEL: ['PMSG Santos'],
+  ADM: ['PSMS Pedernal'],
+  'OPN/PCR': ['PLTCOL Brex'],
 };
 
 function signToken(user) {
@@ -324,8 +326,8 @@ async function getNextControlNumbers(section, dateReceived, preview = false) {
   const getCounter = preview ? db.getNextCounterPreview : db.getNextCounter;
   const mcSeq = await getCounter({ scope: 'MC', section: null, dateReceived });
   const sectionSeq = await getCounter({ scope: 'SECTION', section, dateReceived });
-  const mcCtrlNo = formatMcCtrlNo('RFU4A', dateReceived, mcSeq);
-  const sectionCtrlNo = formatSectionCtrlNo('RFU4A', section, dateReceived, sectionSeq);
+  const mcCtrlNo = formatMcCtrlNo('RFU4A-BATS', dateReceived, mcSeq);
+  const sectionCtrlNo = formatSectionCtrlNo('RFU4A-BATS', section, dateReceived, sectionSeq);
   return { mcCtrlNo, sectionCtrlNo };
 }
 
@@ -882,16 +884,12 @@ app.get('/config/defaults', authMiddleware, (_req, res) => {
 app.get('/users/list', (_req, res) => {
   // Public endpoint for login dropdown
   const users = [
-    { label: 'NUP Tala (MC)', username: 'NUP Tala', role: 'MC', section: null },
-    { label: 'PMSG Foncardas (MC)', username: 'PMSG Foncardas', role: 'MC', section: null },
-    { label: 'NUP Tala (INVES)', username: 'NUP Tala - INVES', role: 'SECTION', section: 'INVES' },
-    { label: 'NUP San Pedro (ADM)', username: 'NUP San Pedro', role: 'SECTION', section: 'ADM' },
-    { label: 'PMSG Foncardas (ADM)', username: 'PMSG Foncardas - ADM', role: 'SECTION', section: 'ADM' },
-    { label: 'NUP Aldrin (OPN)', username: 'NUP Aldrin', role: 'SECTION', section: 'OPN' },
-    { label: 'PCPL Bueno (OPN)', username: 'PCPL Bueno', role: 'SECTION', section: 'OPN' },
-    { label: 'PAT Duyag (OPN)', username: 'PAT Duyag', role: 'SECTION', section: 'OPN' },
-    { label: 'NUP Joyce (INTEL)', username: 'NUP Joyce', role: 'SECTION', section: 'INTEL' },
-    { label: 'PCPL Jose (INTEL)', username: 'PCPL Jose', role: 'SECTION', section: 'INTEL' },
+    { label: 'RFU4A-BATS-MC', username: 'RFU4A-BATS-MC', role: 'MC', section: null },
+    { label: 'PMSG Lazatin (INVES)', username: 'PMSG Lazatin - INVES', role: 'SECTION', section: 'INVES' },
+    { label: 'PEMS Moe (OPN)', username: 'PEMS Moe - OPN', role: 'SECTION', section: 'OPN' },
+    { label: 'PMSG Santos (INTEL)', username: 'PMSG Santos - INTEL', role: 'SECTION', section: 'INTEL' },
+    { label: 'PSMS Pedernal (ADM)', username: 'PSMS Pedernal - ADM', role: 'SECTION', section: 'ADM' },
+    { label: 'PLTCOL Brex (OPN/PCR)', username: 'PLTCOL Brex - OPN/PCR', role: 'SECTION', section: 'OPN/PCR' },
   ];
   res.json({ users });
 });
